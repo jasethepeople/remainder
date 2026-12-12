@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080A">
+  <meta name="description" content="An actuarial estimate of the time ahead, and a practical dossier for what you leave behind.">
+  <title>REMAINDER — the time ahead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Remainder home">REMAINDER</a>
+    <span class="topbar-note">A PERSONAL ACTUARIAL ESTIMATE</span>
+  </header>
+
+  <main id="top">
+    <section class="intake-screen page-shell" id="intake-screen" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">A calculation, not a prophecy</p>
+        <h1 id="page-title">You have less time than you think.</h1>
+        <p class="subhead">Eight questions. One number. Then the part nobody plans.</p>
+      </div>
+
+      <form id="intake-form" autocomplete="off">
+        <div class="field-group">
+          <label for="dob">DATE OF BIRTH</label>
+          <input id="dob" name="dob" type="date" required>
+        </div>
+        <div class="field-group">
+          <label for="sex">SEX AT BIRTH</label>
+          <select id="sex" name="sex" required>
+            <option value="" disabled selected>Select sex</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="country">COUNTRY OF RESIDENCE</label>
+          <select id="country" name="country" required>
+            <option value="" disabled selected>Select a country</option>
+            <option value="IN">India</option>
+            <option value="CN">China</option>
+            <option value="US">United States</option>
+            <option value="ID">Indonesia</option>
+            <option value="PK">Pakistan</option>
+            <option value="NG">Nigeria</option>
+            <option value="BR">Brazil</option>
+            <option value="BD">Bangladesh</option>
+            <option value="RU">Russia</option>
+            <option value="ET">Ethiopia</option>
+            <option value="MX">Mexico</option>
+            <option value="JP">Japan</option>
+            <option value="EG">Egypt</option>
+            <option value="PH">Philippines</option>
+            <option value="CD">DR Congo</option>
+            <option value="VN">Vietnam</option>
+            <option value="IR">Iran</option>
+            <option value="TR">Turkey</option>
+            <option value="DE">Germany</option>
+            <option value="TH">Thailand</option>
+            <option value="TZ">Tanzania</option>
+            <option value="GB">United Kingdom</option>
+            <option value="FR">France</option>
+            <option value="ZA">South Africa</option>
+            <option value="IT">Italy</option>
+            <option value="KE">Kenya</option>
+            <option value="MM">Myanmar</option>
+            <option value="CO">Colombia</option>
+            <option value="KR">South Korea</option>
+            <option value="SD">Sudan</option>
+            <option value="UG">Uganda</option>
+            <option value="ES">Spain</option>
+            <option value="DZ">Algeria</option>
+            <option value="IQ">Iraq</option>
+            <option value="AR">Argentina</option>
+            <option value="AF">Afghanistan</option>
+            <option value="YE">Yemen</option>
+            <option value="CA">Canada</option>
+            <option value="AO">Angola</option>
+            <option value="UA">Ukraine</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="smoking">SMOKING STATUS</label>
+          <select id="smoking" name="smoking" required>
+            <option value="" disabled selected>Select smoking status</option>
+            <option value="never">Never</option>
+            <option value="former">Former</option>
+            <option value="current">Current</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="bmi">BODY MASS INDEX BAND</label>
+          <select id="bmi" name="bmi" required>
+            <option value="" disabled selected>Select a band</option>
+            <option value="under20">Under 20</option>
+            <option value="20-25">20–25</option>
+            <option value="25-30">25–30</option>
+            <option value="30plus">30+</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="exercise">EXERCISE</label>
+          <select id="exercise" name="exercise" required>
+            <option value="" disabled selected>Select a frequency</option>
+            <option value="none">None</option>
+            <option value="1-2">1–2x week</option>
+            <option value="3-4">3–4x week</option>
+            <option value="5plus">5+ x week</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sleep">AVERAGE SLEEP</label>
+          <select id="sleep" name="sleep" required>
+            <option value="" disabled selected>Select a range</option>
+            <option value="under6">Under 6h</option>
+            <option value="6-7">6–7h</option>
+            <option value="7-9">7–9h</option>
+            <option value="9plus">9h+</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="family">PARENT OR SIBLING WITH A CAUSE-OF-DEATH BEFORE 65</label>
+          <select id="family" name="family" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="unknown">Unknown</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="button button-primary calculate-button" type="submit">Calculate</button>
+        <p class="privacy-note">Your answers stay in this browser.</p>
+      </form>
+    </section>
+
+    <section class="results-screen" id="results-screen" hidden>
+      <section class="number-screen" aria-labelledby="remaining-label">
+        <p class="eyebrow" id="remaining-label">ESTIMATED REMAINING</p>
+        <div class="countdown" id="countdown" aria-live="off" aria-label="Estimated remaining lifespan">
+          <div class="time-unit"><span class="time-value" id="time-years">--</span><span class="time-label">years</span></div>
+          <div class="time-unit"><span class="time-value" id="time-days">---</span><span class="time-label">days</span></div>
+          <div class="time-unit"><span class="time-value" id="time-hours">--</span><span class="time-label">hours</span></div>
+          <div class="time-unit"><span class="time-value" id="time-minutes">--</span><span class="time-label">minutes</span></div>
+          <div class="time-unit"><span class="time-value" id="time-seconds">--</span><span class="time-label">seconds</span></div>
+        </div>
+        <p class="age-line" id="age-line"></p>
+        <p class="caveat">Actuarial approximation, not medical advice.</p>
+        <div class="result-actions">
+          <button class="button button-primary dossier-cta" id="open-dossier" type="button">Open the dossier — <span class="mono-number">$9.99</span></button>
+          <button class="text-button" id="edit-inputs" type="button">Edit your inputs</button>
+        </div>
+      </section>
+
+      <section class="dossier-section page-shell" id="dossier" aria-labelledby="dossier-heading">
+        <div class="dossier-heading-row">
+          <div>
+            <p class="eyebrow">THE DOSSIER</p>
+            <h2 id="dossier-heading">What remains to be arranged.</h2>
+          </div>
+          <p class="dossier-subtitle">A private working document. Kept on this device.</p>
+        </div>
+
+        <div class="paywall" id="paywall">
+          <div>
+            <span class="paywall-price">$9.99</span>
+            <span class="paywall-copy">One payment. No account, no subscription. Inside: your odds of being alive at 60, 70, 80, 90; what each habit is costing you, priced in years; your whole life in weeks, one dot each; the sunrises and full moons you have left; the causes that actually take people like you; and the checklist for what you leave behind. PDF included. Your answers never leave this device.</span>
+          </div>
+          <a class="button button-light" id="payment-link" href="#dossier">Open the dossier — <span class="mono-number">$9.99</span></a>
+        </div>
+
+        <p class="form-error" id="pay-status" role="status" hidden></p>
+        <div class="dossier-content is-locked" id="dossier-content" aria-hidden="true" inert hidden></div>
+        <p class="section-note" id="access-note" hidden>Paid on this device. <button class="text-button" id="copy-access" type="button">Save your private access link</button> — it restores the dossier if you clear this browser or change phones. Anyone with the link can open it, so keep it to yourself.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>REMAINDER IS AN ESTIMATE, NOT A FORECAST OR MEDICAL ADVICE. BASELINES: UN WORLD POPULATION PROSPECTS 2024 (2023). CAUSES: WHO GLOBAL HEALTH ESTIMATES 2023, ALL AGES. REMAINING LIFE IS MODELLED FROM THE BASELINE WITH A STANDARD MORTALITY CURVE; LIFESTYLE ADJUSTMENTS ARE APPROXIMATE AND ILLUSTRATIVE.</p>
+    <a href="#restore" id="restore-link">restore</a>
+  </footer>
+</body>
+</html>
